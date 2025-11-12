@@ -1,0 +1,408 @@
+{
+  "settings": {
+    "languages": [
+      "pt"
+    ],
+    "forceNER": true,
+    "tag": "nlp",
+    "threshold": 0.5,
+    "autoLoad": true,
+    "autoSave": true,
+    "modelFileName": "model.nlp",
+    "executeActionsBeforeAnswers": false,
+    "calculateSentiment": true
+  },
+  "nluManager": {
+    "settings": {
+      "tag": "nlu-manager"
+    },
+    "locales": [
+      "pt"
+    ],
+    "languageNames": {},
+    "domainManagers": {
+      "pt": {
+        "settings": {
+          "locale": "pt",
+          "trainByDomain": false,
+          "tag": "domain-manager-pt",
+          "nluByDomain": {
+            "default": {
+              "className": "NeuralNlu",
+              "settings": {}
+            }
+          },
+          "useStemDict": true
+        },
+        "stemDict": {
+          "manutenca,period,prevent": {
+            "intent": "preventiva",
+            "domain": "default"
+          },
+          "equip,inspeca,program": {
+            "intent": "preventiva",
+            "domain": "default"
+          },
+          "mensal,prevent,verificaca": {
+            "intent": "preventiva",
+            "domain": "default"
+          },
+          "prevent,rotin,servic": {
+            "intent": "preventiva",
+            "domain": "default"
+          },
+          "manutenca,prevent": {
+            "intent": "preventiva",
+            "domain": "default"
+          },
+          "period,revisa,sistem": {
+            "intent": "preventiva",
+            "domain": "default"
+          },
+          "corret,program,repar": {
+            "intent": "corretiva_programada",
+            "domain": "default"
+          },
+          "agend,corret,manutenca": {
+            "intent": "corretiva_programada",
+            "domain": "default"
+          },
+          "equip,program,repar": {
+            "intent": "corretiva_programada",
+            "domain": "default"
+          },
+          "correca,defeit,planej": {
+            "intent": "corretiva_programada",
+            "domain": "default"
+          }
+        },
+        "intentDict": {
+          "preventiva": "default",
+          "corretiva_programada": "default"
+        },
+        "sentences": [
+          {
+            "domain": "default",
+            "utterance": "preventiva manutencao periodica",
+            "intent": "preventiva"
+          },
+          {
+            "domain": "default",
+            "utterance": "inspecao programada equipamento",
+            "intent": "preventiva"
+          },
+          {
+            "domain": "default",
+            "utterance": "verificacao preventiva mensal",
+            "intent": "preventiva"
+          },
+          {
+            "domain": "default",
+            "utterance": "servico preventivo rotina",
+            "intent": "preventiva"
+          },
+          {
+            "domain": "default",
+            "utterance": "manutencao preventiva",
+            "intent": "preventiva"
+          },
+          {
+            "domain": "default",
+            "utterance": "revisao periodica sistema",
+            "intent": "preventiva"
+          },
+          {
+            "domain": "default",
+            "utterance": "corretiva programada reparo",
+            "intent": "corretiva_programada"
+          },
+          {
+            "domain": "default",
+            "utterance": "manutencao corretiva agendada",
+            "intent": "corretiva_programada"
+          },
+          {
+            "domain": "default",
+            "utterance": "reparo programado equipamento",
+            "intent": "corretiva_programada"
+          },
+          {
+            "domain": "default",
+            "utterance": "correcao planejada defeito",
+            "intent": "corretiva_programada"
+          }
+        ],
+        "domains": {
+          "master_domain": {
+            "settings": {
+              "locale": "pt",
+              "tag": "nlu-pt",
+              "keepStopwords": true,
+              "nonefeatureValue": 1,
+              "nonedeltaMultiplier": 1.2,
+              "spellCheck": false,
+              "spellCheckDistance": 1,
+              "filterZeros": true,
+              "log": true
+            },
+            "features": {
+              "prevent": 1,
+              "manutenca": 1,
+              "period": 1,
+              "inspeca": 1,
+              "program": 1,
+              "equip": 1,
+              "verificaca": 1,
+              "mensal": 1,
+              "servic": 1,
+              "rotin": 1,
+              "revisa": 1,
+              "sistem": 1,
+              "corret": 1,
+              "repar": 1,
+              "agend": 1,
+              "correca": 1,
+              "planej": 1,
+              "defeit": 1
+            },
+            "intents": {
+              "preventiva": 1,
+              "corretiva_programada": 1
+            },
+            "intentFeatures": {
+              "preventiva": {
+                "prevent": 1,
+                "manutenca": 1,
+                "period": 1,
+                "inspeca": 1,
+                "program": 1,
+                "equip": 1,
+                "verificaca": 1,
+                "mensal": 1,
+                "servic": 1,
+                "rotin": 1,
+                "revisa": 1,
+                "sistem": 1
+              },
+              "corretiva_programada": {
+                "corret": 1,
+                "program": 1,
+                "repar": 1,
+                "manutenca": 1,
+                "agend": 1,
+                "equip": 1,
+                "correca": 1,
+                "planej": 1,
+                "defeit": 1
+              }
+            },
+            "featuresToIntent": {
+              "prevent": [
+                "preventiva"
+              ],
+              "manutenca": [
+                "preventiva",
+                "corretiva_programada"
+              ],
+              "period": [
+                "preventiva"
+              ],
+              "inspeca": [
+                "preventiva"
+              ],
+              "program": [
+                "preventiva",
+                "corretiva_programada"
+              ],
+              "equip": [
+                "preventiva",
+                "corretiva_programada"
+              ],
+              "verificaca": [
+                "preventiva"
+              ],
+              "mensal": [
+                "preventiva"
+              ],
+              "servic": [
+                "preventiva"
+              ],
+              "rotin": [
+                "preventiva"
+              ],
+              "revisa": [
+                "preventiva"
+              ],
+              "sistem": [
+                "preventiva"
+              ],
+              "corret": [
+                "corretiva_programada"
+              ],
+              "repar": [
+                "corretiva_programada"
+              ],
+              "agend": [
+                "corretiva_programada"
+              ],
+              "correca": [
+                "corretiva_programada"
+              ],
+              "planej": [
+                "corretiva_programada"
+              ],
+              "defeit": [
+                "corretiva_programada"
+              ]
+            },
+            "neuralNetwork": {
+              "settings": {
+                "locale": "pt",
+                "tag": "nlu-pt",
+                "keepStopwords": true,
+                "nonefeatureValue": 1,
+                "nonedeltaMultiplier": 1.2,
+                "spellCheck": false,
+                "spellCheckDistance": 1,
+                "filterZeros": true,
+                "log": true
+              },
+              "features": [
+                "prevent",
+                "manutenca",
+                "period",
+                "inspeca",
+                "program",
+                "equip",
+                "verificaca",
+                "mensal",
+                "servic",
+                "rotin",
+                "revisa",
+                "sistem",
+                "corret",
+                "repar",
+                "agend",
+                "correca",
+                "planej",
+                "defeit"
+              ],
+              "intents": [
+                "preventiva",
+                "corretiva_programada"
+              ],
+              "perceptrons": [
+                [
+                  7.445539951324463,
+                  2.215782880783081,
+                  0.5271732807159424,
+                  7.48532247543335,
+                  0.6717232465744019,
+                  1.8076739311218262,
+                  1.2727831602096558,
+                  1.2727831602096558,
+                  1.275155782699585,
+                  1.275155782699585,
+                  4.6769843101501465,
+                  4.6769843101501465,
+                  -3.827890157699585,
+                  -6.813169002532959,
+                  -2.691939353942871,
+                  -1.4434856176376343,
+                  -1.4434856176376343,
+                  -1.4434856176376343,
+                  4.336214982946818
+                ],
+                [
+                  -4.708909511566162,
+                  2.0656769275665283,
+                  -1.6688801050186157,
+                  -6.692237854003906,
+                  0.7592228055000305,
+                  3.3109803199768066,
+                  -0.3299266993999481,
+                  -0.3299266993999481,
+                  -0.2868105471134186,
+                  -0.2868105471134186,
+                  -0.6043354272842407,
+                  -0.6043354272842407,
+                  3.4838991165161133,
+                  7.454465389251709,
+                  6.034188270568848,
+                  3.8714101314544678,
+                  3.8714101314544678,
+                  3.8714101314544678,
+                  2.670236069150176
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intentDomains": {},
+    "extraSentences": [
+      [
+        "pt",
+        "preventiva manutencao periodica"
+      ],
+      [
+        "pt",
+        "inspecao programada equipamento"
+      ],
+      [
+        "pt",
+        "verificacao preventiva mensal"
+      ],
+      [
+        "pt",
+        "servico preventivo rotina"
+      ],
+      [
+        "pt",
+        "manutencao preventiva"
+      ],
+      [
+        "pt",
+        "revisao periodica sistema"
+      ],
+      [
+        "pt",
+        "corretiva programada reparo"
+      ],
+      [
+        "pt",
+        "manutencao corretiva agendada"
+      ],
+      [
+        "pt",
+        "reparo programado equipamento"
+      ],
+      [
+        "pt",
+        "correcao planejada defeito"
+      ]
+    ]
+  },
+  "ner": {
+    "settings": {
+      "tag": "ner",
+      "entityPreffix": "%",
+      "entitySuffix": "%"
+    },
+    "rules": {}
+  },
+  "nlgManager": {
+    "settings": {
+      "tag": "nlg-manager"
+    },
+    "responses": {}
+  },
+  "actionManager": {
+    "settings": {
+      "tag": "action-manager"
+    },
+    "actions": {}
+  },
+  "slotManager": {}
+}
