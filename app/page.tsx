@@ -1,65 +1,123 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+export default function HomePage() {
+  const router = useRouter();
+  const [file, setFile] = useState<File | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const droppedFile = e.dataTransfer.files[0];
+    if (droppedFile) {
+      setFile(droppedFile);
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+    }
+  };
+
+  const handleNext = () => {
+    if (file) {
+      sessionStorage.setItem('uploadedFileName', file.name);
+      router.push('/loading');
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#071022] to-[#0b1330]">
+      <div className="bg-white/[0.03] border border-white/5 rounded-[18px] shadow-[0_10px_30px_rgba(0,0,0,0.4)] p-10 text-center w-[380px]">
+        <h1 className="mb-2.5 text-xl text-[#e6eef6]">Enviar planilha</h1>
+        <p className="text-[#98a0ab] text-sm">Selecione seu arquivo .xlsx ou .csv</p>
+
+        <div
+          className={`mt-5 p-10 border-2 border-dashed rounded-xl transition-all duration-300 ${
+            isDragging ? 'border-[#22c1c3] -translate-y-1' : 'border-white/10'
+          } hover:border-[#22c1c3] hover:-translate-y-1`}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
+          <p className="text-[#e6eef6] text-sm">
+            Arraste aqui ou{' '}
+            <label htmlFor="fileInput" className="text-[#22c1c3] cursor-pointer font-semibold">
+              clique para selecionar
+            </label>
           </p>
+          <input
+            id="fileInput"
+            type="file"
+            accept=".xlsx,.csv"
+            className="hidden"
+            onChange={handleFileChange}
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {file && (
+          <div className="mt-4 text-sm text-[#22c1c3] flex justify-center items-center gap-1.5 animate-[fadein_0.3s_ease]">
+            <svg
+              className="w-4 h-4 animate-[pop_0.3s_ease]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <span>{file.name}</span>
+          </div>
+        )}
+
+        {file && (
+          <button
+            onClick={handleNext}
+            className="mt-6 bg-gradient-to-r from-[#22c1c3] to-[#6a7be3] border-none text-[#052027] px-4 py-2.5 rounded-[10px] font-semibold cursor-pointer transition-all duration-300 hover:scale-105 animate-[fadein_0.4s_ease]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            Iniciar processamento
+          </button>
+        )}
+      </div>
+
+      <style jsx>{`
+        @keyframes fadein {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        @keyframes pop {
+          from {
+            transform: scale(0);
+            opacity: 0;
+          }
+          to {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+      `}</style>
     </div>
   );
 }
